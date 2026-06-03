@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+    <head> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1"> 
+        <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+        <title>calculator</title>
+    </head> 
+    <body> 
+        <h1>ဧရိယာမှဧကပြောင်းခြင်း</h1>
+        <input type="number" id="num" placeholder="Enter number for acre">
+        <button onclick="ဧက()">ဧရိယာမှဧကသို့</button>
+        <p id="result"></p>
+
+ <h1>ဧကမှဟက်တာပြောင်းခြင်း</h1>
+        <input type="number" id="num1" placeholder="Enter number for acre to hectare">
+        <button onclick="ဟက်တာ()">ဧကမှဟက်တာသို့</button>
+        <p id="result1"></p>
+
+
+     <script>
+     function ဧက(){
+      let input_number=document.getElementById("num").value
+      let current_number=Number(input_number)
+      let total=current_number / 43560
+      document.getElementById("result").innerText="Answer :" + total
+ }
+      
+     </script>
+
+  <script>
+     function ဟက်တာ(){
+      let input_number=document.getElementById("num1").value
+      let current_number=Number(input_number)
+      let total=current_number * 2.47
+      document.getElementById("result1").innerText="Answer :" + total
+ }
+      
+     </script>
+     
+    </body>
+</html>

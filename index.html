@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+    <head> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1"> 
+        <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+        <title>Daily Task For Farmers</title>
+    </head> 
+      <style>
+       body{display:grid; place-content:center; align-items:center; height:100vh; background:black;font-family:sans-serif;margin:0;}
+       form{background:orange;padding:20px;border-radius: 8px;display:grid;gap:20px;width:250;border-radius:4px;border:2px solid cyan}
+        input,button{padding:12px;border-radius:4px;border:2px solid cyan;background:white;color:cyan;font-size:20px}
+
+       button:hover{color:black;background:cyan;
+}
+
+
+</style>
+
+
+
+    <body> 
+        <form action="hisoka.html">
+            <h2>Login For Daily Tasks</h2>
+             <input type="text"; placeholder="Username" required="required">
+             <input type="pwd"; placeholder="Password" required="required">
+             <button type="Login">LOGIN</button>
+
+</form>  
+
+
+
+    <script>
+     function loginCheck(event){
+     event.preventdDefault();
+
+      let user=document.getElementById("user").value;
+      let pwd=document.getElementById("password").value;
+
+       if(user==="hein" && pwd==="1234"){
+       window.location.href="hisoka.html";
+}else{
+      alert("Username(or)Password is incorrect!!");
+}
+
+}
+
+    </script>
+</body>
+</html>
