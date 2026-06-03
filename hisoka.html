@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ရိုးရှင်းသော To-Do List</title>
+    <style>
+        /* အမြင်လှပအောင် CSS နဲ့ ပုံစံထုတ်ခြင်း */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #E0F7FA;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .todo-box {
+            background: yellow;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: cyan;
+            color: black;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background: #f8f9fa;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #007bff;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="todo-box">
+        <h2>လယ်သမားများတစ်နေ့တာမဖြစ်မနေလုပ်ဆောင်သင့်သည့်လုပ်ငန်းတာဝန်များ</h2>
+        
+        <div class="input-row">
+            <input type="text" id="taskInput" placeholder="အသစ်ထည့်ရန်...">
+            <button onclick="addTask()">Add</button>
+        </div>
+
+        <ul id="taskList">
+            </ul>
+
+     <a href ="New File.html">Next to calculation</a>
+    </div>
+
+
+    <script>
+        // အလုပ်လုပ်ပုံကို ထိန်းချုပ်မယ့် JavaScript
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let taskText = input.value.trim();
+
+            // စာရိုက်မထားရင် ဘာမှမလုပ်ဖို့ စစ်တာပါ
+            if (taskText === "") {
+                alert("စတင်ရန်တစ်ခုခုအရင်ရိုက်ထည့်ပါ");
+                return;
+            }
+
+            // စာရင်းအသစ် (li tag) တစ်ခု တည်ဆောက်ခြင်း
+            let li = document.createElement("li");
+            
+            // FIX: Added missing backticks here to wrap the HTML string properly
+            li.innerHTML = `
+                <span>${taskText}</span>
+                <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
+            `;
+
+            // ul tag ထဲကို လာပေါင်းထည့်ခြင်း
+            document.getElementById("taskList").appendChild(li);
+
+            // စာရိုက်တဲ့နေရာကို ပြန်ရှင်းထုတ်တာပါ
+            input.value = "";
+        }
+
+        // ဖျက်တဲ့ခလုတ်နှိပ်ရင် ၎င်းစာရင်းကို ဖြုတ်ချခြင်း
+        function deleteTask(button) {
+            let li = button.parentElement;
+            li.remove();
+        }
+    </script>
+
+</body>
+</html>
